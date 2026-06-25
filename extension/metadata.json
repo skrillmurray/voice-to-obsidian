@@ -1,0 +1,11 @@
+{
+  "uuid": "voice-to-obsidian@daedalus.local",
+  "name": "Voice to Obsidian",
+  "description": "Record audio from your mic, transcribe it locally with faster-whisper, and drop the result into your Obsidian vault as a new note.",
+  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "session-modes": ["user", "unlock-dialog"],
+  "url": "https://github.com/daedalus/voice-to-obsidian",
+  "settings-schema": "org.gnome.shell.extensions.voice-to-obsidian",
+  "gettext-domain": "voice-to-obsidian",
+  "version": 3
+}

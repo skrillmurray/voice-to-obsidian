@@ -1,0 +1,39 @@
+/* Outer box — give the indicator a guaranteed minimum width so it can
+   never collapse to zero (which was making the icon invisible). */
+.voice-to-obsidian-box {
+    min-width: 24px;
+    padding: 0 4px;
+    spacing: 4px;
+}
+
+.voice-to-obsidian-icon {
+    icon-size: 16px;
+    transition: color 200ms ease-in-out;
+}
+
+.voice-to-obsidian-waveform {
+    /* Fallback minimums; settings apply the live waveform size inline. */
+    min-width: 96px;
+    min-height: 18px;
+}
+
+/* Pulsing red mic — fallback for when cava is unreachable. */
+.voice-recording .voice-to-obsidian-icon,
+.voice-recording > .system-status-icon {
+    color: #e01b24;
+}
+
+@keyframes voice-recording-pulse {
+    0%   { opacity: 1.0; }
+    50%  { opacity: 0.45; }
+    100% { opacity: 1.0; }
+}
+
+.voice-recording .voice-to-obsidian-icon {
+    animation: voice-recording-pulse 1.2s ease-in-out infinite;
+}
+
+.voice-busy .voice-to-obsidian-icon,
+.voice-busy > .system-status-icon {
+    color: #f5c211;
+}

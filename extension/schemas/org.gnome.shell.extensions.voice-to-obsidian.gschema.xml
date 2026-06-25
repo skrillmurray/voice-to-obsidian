@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="voice-to-obsidian">
+  <schema id="org.gnome.shell.extensions.voice-to-obsidian"
+          path="/org/gnome/shell/extensions/voice-to-obsidian/">
+
+    <!-- ============ Keybinding ============ -->
+
+    <key name="toggle-recording" type="as">
+      <default><![CDATA[['<Super><Shift>r']]]></default>
+      <summary>Toggle recording</summary>
+      <description>Keyboard shortcut to start/stop voice recording.</description>
+    </key>
+
+    <!-- ============ Paths ============ -->
+
+    <key name="helper-path" type="s">
+      <default>""</default>
+      <summary>Path to the voice-to-obsidian CLI helper</summary>
+      <description>Absolute path. Empty = ~/.local/bin/voice-to-obsidian.</description>
+    </key>
+
+    <key name="vault-path" type="s">
+      <default>"/home/daedalus/Documents/Obsidian Vault"</default>
+      <summary>Obsidian vault path</summary>
+      <description>Absolute path to the vault root.</description>
+    </key>
+
+    <key name="notes-subfolder" type="s">
+      <default>""</default>
+      <summary>Subfolder inside the vault for voice notes</summary>
+      <description>Path relative to the vault root, e.g. "Voice Notes" or "Daily/Audio". Empty = vault root. Absolute paths under the vault are tolerated but the relative form is preferred.</description>
+    </key>
+
+    <!-- ============ Transcription ============ -->
+
+    <key name="whisper-model" type="s">
+      <default>"small.en"</default>
+      <summary>faster-whisper model id</summary>
+      <description>e.g. tiny, base, small, medium, large-v3, small.en.</description>
+    </key>
+
+    <key name="whisper-language" type="s">
+      <default>"en"</default>
+      <summary>Transcription language</summary>
+      <description>ISO 639-1 code, or empty for auto-detect.</description>
+    </key>
+
+    <key name="open-after" type="b">
+      <default>true</default>
+      <summary>Open the note in Obsidian after transcription</summary>
+      <description>Uses obsidian:// URI.</description>
+    </key>
+
+    <!-- ============ Indicator placement ============ -->
+
+    <key name="indicator-position" type="s">
+      <choices>
+        <choice value="left"/>
+        <choice value="center"/>
+        <choice value="right"/>
+      </choices>
+      <default>"center"</default>
+      <summary>Top panel section for the indicator</summary>
+      <description>Which top-panel box hosts the mic icon and waveform.</description>
+    </key>
+
+    <key name="indicator-order" type="i">
+      <default>-1</default>
+      <range min="-1" max="32"/>
+      <summary>Insertion index inside the chosen panel box</summary>
+      <description>0 = leftmost, -1 = end of the box.</description>
+    </key>
+
+    <!-- ============ Waveform appearance ============ -->
+
+    <key name="waveform-width" type="i">
+      <default>160</default>
+      <range min="32" max="600"/>
+      <summary>Waveform width in pixels</summary>
+      <description>Wider = longer time window visible.</description>
+    </key>
+
+    <key name="waveform-height" type="i">
+      <default>24</default>
+      <range min="12" max="44"/>
+      <summary>Waveform height in pixels</summary>
+      <description>Bounded by the GNOME panel's height.</description>
+    </key>
+
+    <key name="waveform-color" type="s">
+      <default>"#e72c38"</default>
+      <summary>Waveform stroke color</summary>
+      <description>Hex string, e.g. #e72c38 or #fff.</description>
+    </key>
+
+    <key name="waveform-line-thickness" type="d">
+      <default>1.6</default>
+      <range min="0.5" max="6.0"/>
+      <summary>Stroke line width in pixels</summary>
+    </key>
+
+    <key name="waveform-mirror" type="b">
+      <default>true</default>
+      <summary>Mirror waveform above and below the centerline</summary>
+      <description>Off = single line, fully positive amplitude.</description>
+    </key>
+
+    <key name="waveform-smoothing" type="d">
+      <default>0.55</default>
+      <range min="0.0" max="0.95"/>
+      <summary>One-pole low-pass smoothing</summary>
+      <description>0 = no smoothing, higher = smoother (more lag).</description>
+    </key>
+
+  </schema>
+</schemalist>
